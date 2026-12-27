@@ -1,0 +1,1097 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Painel da pizzaria — SuCasa (demonstração)</title>
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48Y2lyY2xlIGN4PSI1MCIgY3k9IjUwIiByPSI0OCIgZmlsbD0iI2M4MTAyZSIvPjxjaXJjbGUgY3g9IjUwIiBjeT0iNTAiIHI9IjM4IiBmaWxsPSIjZmZiODFjIi8+PGNpcmNsZSBjeD0iMzYiIGN5PSIzOCIgcj0iOSIgZmlsbD0iI2EzMTYyMSIvPjxjaXJjbGUgY3g9IjY0IiBjeT0iNDIiIHI9IjkiIGZpbGw9IiNhMzE2MjEiLz48Y2lyY2xlIGN4PSI1MCIgY3k9IjY0IiByPSI5IiBmaWxsPSIjYTMxNjIxIi8+PC9zdmc+Cg==" type="image/svg+xml">
+<style>
+/* Sistema de pedidos SuCasa — demonstração Kevin S Tech */
+:root{--vermelho:#c8102e;--vermelho-esc:#9c0c24;--preto:#171212;--creme:#fff8f0;--areia:#f6ead9;--verde:#1e9e57;--cinza:#6f6259;--borda:#ead9c4;--sombra:0 10px 30px rgba(60,20,10,.13)}
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--creme);color:var(--preto)}
+a{color:inherit}button{font:inherit;cursor:pointer}
+.topo-app{position:sticky;top:0;z-index:40;background:var(--preto);color:#fff;display:flex;align-items:center;gap:1rem;padding:.7rem 1.2rem;flex-wrap:wrap}
+.topo-app .marca{font-weight:800;font-size:1.15rem;text-decoration:none}
+.topo-app .marca span{color:#ffb703}
+.topo-app nav{display:flex;gap:1rem;margin-left:auto;align-items:center;flex-wrap:wrap}
+.topo-app nav a{text-decoration:none;opacity:.9}.topo-app nav a:hover{opacity:1;text-decoration:underline}
+.selo-demo{background:#ffb703;color:#3a2400;font-size:.72rem;font-weight:700;padding:.2rem .55rem;border-radius:999px}
+.btn{border:0;border-radius:999px;padding:.65rem 1.2rem;font-weight:700;background:var(--vermelho);color:#fff;transition:.15s}
+.btn:hover{background:var(--vermelho-esc)} .btn:disabled{opacity:.5;cursor:not-allowed}
+.btn-claro{background:#fff;color:var(--preto);border:1px solid var(--borda)}
+.btn-verde{background:var(--verde)} .btn-verde:hover{background:#177a44}
+.btn-pequeno{padding:.4rem .85rem;font-size:.88rem}
+.hero-app{background:linear-gradient(120deg,#2a0d12,#5c0f1d 55%,var(--vermelho));color:#fff;padding:2.2rem 1.2rem}
+.hero-app .wrap,.wrap{max-width:1180px;margin:0 auto}
+.hero-app h1{margin:.2rem 0;font-size:clamp(1.7rem,4vw,2.6rem)}
+.hero-app p{opacity:.92;max-width:640px}
+.busca{display:flex;gap:.6rem;margin-top:1.1rem;max-width:560px}
+.busca input{flex:1;border:0;border-radius:999px;padding:.8rem 1.1rem;font-size:1rem}
+.categorias{display:flex;gap:.5rem;overflow-x:auto;padding:1rem 1.2rem .3rem;max-width:1180px;margin:0 auto}
+.chip{white-space:nowrap;border:1px solid var(--borda);background:#fff;border-radius:999px;padding:.5rem 1rem;font-weight:600}
+.chip.ativa{background:var(--vermelho);color:#fff;border-color:var(--vermelho)}
+.conteudo{max-width:1180px;margin:0 auto;padding:1rem 1.2rem 7rem}
+.cat-titulo{margin:1.6rem 0 .8rem;font-size:1.35rem}
+.grade-prod{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:1rem}
+.prod{background:#fff;border:1px solid var(--borda);border-radius:18px;padding:1rem;display:flex;flex-direction:column;gap:.45rem;box-shadow:var(--sombra)}
+.prod .arte{font-size:3rem;background:linear-gradient(135deg,var(--areia),#ffe3c2);border-radius:14px;text-align:center;padding:1.1rem 0}
+.prod h3{margin:.2rem 0 0}.prod p{margin:0;color:var(--cinza);font-size:.92rem;flex:1}
+.prod .linha{display:flex;justify-content:space-between;align-items:center}
+.preco{font-weight:800;color:var(--vermelho);font-size:1.08rem}
+.tag-prod{font-size:.72rem;background:var(--areia);border-radius:999px;padding:.15rem .55rem;font-weight:700}
+.vazio{text-align:center;color:var(--cinza);padding:3rem 1rem}
+/* carrinho */
+.barra-carrinho{position:fixed;left:50%;transform:translateX(-50%);bottom:1rem;z-index:45;background:var(--vermelho);color:#fff;border:0;border-radius:999px;padding:.95rem 1.6rem;font-weight:800;box-shadow:0 14px 34px rgba(156,12,36,.4);display:none;gap:1rem;align-items:center}
+.barra-carrinho.visivel{display:flex}
+.gaveta-fundo,.modal-fundo{position:fixed;inset:0;background:rgba(20,8,8,.55);z-index:60;display:none}
+.gaveta-fundo.aberta,.modal-fundo.aberta{display:block}
+.gaveta{position:fixed;top:0;right:0;height:100dvh;width:min(460px,100vw);background:#fff;z-index:61;transform:translateX(105%);transition:.25s;display:flex;flex-direction:column}
+.gaveta.aberta{transform:none}
+.gaveta header,.modal header{display:flex;justify-content:space-between;align-items:center;padding:1rem 1.2rem;border-bottom:1px solid var(--borda)}
+.gaveta h2,.modal h2{margin:0;font-size:1.2rem}
+.fechar{background:none;border:0;font-size:1.4rem;line-height:1}
+.gaveta .corpo{overflow-y:auto;padding:1rem 1.2rem;flex:1}
+.gaveta footer{border-top:1px solid var(--borda);padding:1rem 1.2rem;display:grid;gap:.6rem}
+.item-cart{display:flex;gap:.7rem;padding:.8rem 0;border-bottom:1px dashed var(--borda)}
+.item-cart .info{flex:1}.item-cart h4{margin:0}.item-cart small{color:var(--cinza);display:block}
+.qtd{display:flex;align-items:center;gap:.45rem}
+.qtd button{width:28px;height:28px;border-radius:50%;border:1px solid var(--borda);background:#fff;font-weight:800}
+.totais{display:grid;gap:.3rem;font-size:.95rem}
+.totais .linha-t{display:flex;justify-content:space-between}
+.totais .total{font-weight:800;font-size:1.12rem;border-top:1px solid var(--borda);padding-top:.5rem}
+.cupom{display:flex;gap:.5rem}.cupom input{flex:1;text-transform:uppercase}
+input,select,textarea{width:100%;border:1px solid var(--borda);border-radius:12px;padding:.7rem .85rem;font:inherit;background:#fff}
+label{font-weight:600;font-size:.9rem;display:grid;gap:.35rem}
+.form-grade{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+.form-grade .inteiro{grid-column:1/-1}
+.radio-grupo{display:flex;gap:.5rem;flex-wrap:wrap}
+.radio-grupo label{display:flex;align-items:center;gap:.4rem;border:1px solid var(--borda);border-radius:999px;padding:.5rem 1rem;cursor:pointer;background:#fff}
+.radio-grupo input{width:auto}
+.erro{background:#ffe3e3;border:1px solid #f3a6a6;color:#7c0d0d;border-radius:12px;padding:.7rem .9rem;display:none}
+.erro.visivel{display:block}
+.sucesso{background:#e2f6e9;border:1px solid #9adbb4;color:#0d5c30;border-radius:12px;padding:.7rem .9rem;display:none}
+.sucesso.visivel{display:block}
+/* modal produto */
+.modal{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(560px,94vw);max-height:92dvh;overflow-y:auto;background:#fff;border-radius:20px;z-index:62;display:none}
+.modal.aberta{display:block}
+.modal .corpo{padding:1rem 1.2rem;display:grid;gap:1rem}
+.modal footer{position:sticky;bottom:0;background:#fff;border-top:1px solid var(--borda);padding:1rem 1.2rem;display:flex;gap:.8rem;align-items:center}
+.opcao{display:flex;justify-content:space-between;align-items:center;border:1px solid var(--borda);border-radius:12px;padding:.65rem .9rem;cursor:pointer}
+.opcao input{width:auto;margin-right:.5rem}
+.opcao .esq{display:flex;align-items:center}
+fieldset{border:0;padding:0;margin:0;display:grid;gap:.5rem}
+legend{font-weight:800;margin-bottom:.5rem}
+/* acompanhamento */
+.acomp{max-width:760px;margin:0 auto;padding:1.4rem 1.2rem 5rem}
+.cartao{background:#fff;border:1px solid var(--borda);border-radius:18px;padding:1.2rem;box-shadow:var(--sombra);margin-bottom:1rem}
+.passos{display:grid;grid-template-columns:repeat(4,1fr);gap:.4rem;margin:1.2rem 0;text-align:center;font-size:.82rem}
+.passo .bola{width:44px;height:44px;margin:0 auto .35rem;border-radius:50%;background:var(--areia);display:grid;place-items:center;font-size:1.2rem;border:2px solid var(--borda)}
+.passo.feito .bola{background:var(--verde);color:#fff;border-color:var(--verde)}
+.passo.atual .bola{background:#ffb703;border-color:#e09f00;animation:pulsa 1.2s infinite}
+@keyframes pulsa{50%{transform:scale(1.12)}}
+.passo small{color:var(--cinza);display:block}
+/* admin */
+.admin-wrap{max-width:1280px;margin:0 auto;padding:1.2rem}
+.metricas{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:1rem;margin-bottom:1.2rem}
+.metrica{background:#fff;border:1px solid var(--borda);border-radius:16px;padding:1rem;box-shadow:var(--sombra)}
+.metrica small{color:var(--cinza);font-weight:700;text-transform:uppercase;font-size:.72rem}
+.metrica strong{display:block;font-size:1.7rem;margin-top:.25rem}
+.abas-admin{display:flex;gap:.5rem;margin-bottom:1rem;flex-wrap:wrap}
+.fila{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:1rem}
+.pedido{background:#fff;border:1px solid var(--borda);border-left:6px solid #ffb703;border-radius:16px;padding:1rem;box-shadow:var(--sombra);display:grid;gap:.5rem}
+.pedido.preparo{border-left-color:#ff7a00}.pedido.saiu{border-left-color:#2470c9}
+.pedido.entregue{border-left-color:var(--verde);opacity:.75}.pedido.cancelado{border-left-color:#999;opacity:.6}
+.pedido header{display:flex;justify-content:space-between;align-items:center}
+.status-chip{font-size:.75rem;font-weight:800;border-radius:999px;padding:.2rem .6rem;background:var(--areia)}
+.pedido ul{margin:0;padding-left:1.1rem;color:#443a33;font-size:.92rem}
+.pedido .acoes{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.3rem}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden}
+th,td{padding:.65rem .8rem;border-bottom:1px solid var(--borda);text-align:left;font-size:.93rem}
+th{background:var(--areia)}
+.login-box{max-width:400px;margin:8vh auto;background:#fff;border:1px solid var(--borda);border-radius:20px;padding:1.6rem;box-shadow:var(--sombra);display:grid;gap:.9rem}
+.rodape-app{text-align:center;color:var(--cinza);padding:2rem 1rem;font-size:.88rem}
+@media(max-width:640px){.form-grade{grid-template-columns:1fr}.passos{font-size:.72rem}.topo-app nav a.esconde-mobile{display:none}}
+@media print{body *{visibility:hidden}#comprovante,#comprovante *{visibility:visible}#comprovante{position:absolute;inset:0}}
+
+</style>
+</head>
+<body>
+<header class="topo-app">
+  <a class="marca" href="index.html">🍕 SuCasa <span>Pizzaria</span></a>
+  <span class="selo-demo">PAINEL DEMO · valores ilustrativos</span>
+  <nav>
+    <a href="pedidos.html">App de pedidos</a>
+    <a href="#" id="sair" hidden>Sair</a>
+  </nav>
+</header>
+
+<form class="login-box" id="login-box">
+  <h2 style="margin:0">🔐 Painel da pizzaria</h2>
+  <p style="margin:0;color:var(--cinza)">Acesso de demonstração — usuário <strong>admin</strong>, senha <strong>sucasa123</strong> (documentado no README).</p>
+  <label>Usuário<input id="login-user" value="admin" autocomplete="username"></label>
+  <label>Senha<input id="login-pass" type="password" autocomplete="current-password"></label>
+  <p class="erro" id="login-erro"></p>
+  <button class="btn">Entrar</button>
+</form>
+
+<main class="admin-wrap" id="painel" hidden>
+  <div class="metricas" id="metricas"></div>
+  <div class="abas-admin">
+    <button class="chip ativa" data-aba="pedidos">🧾 Pedidos</button>
+    <button class="chip" data-aba="produtos">🍕 Produtos</button>
+    <button class="chip" data-aba="cupons">🎟️ Cupons</button>
+  </div>
+
+  <section id="aba-pedidos">
+    <div class="abas-admin" id="filtro-status">
+      <button class="chip ativa" data-f="ativos">Em andamento</button>
+      <button class="chip" data-f="todos">Todos</button>
+      <button class="chip" data-f="entregue">Entregues</button>
+      <button class="chip" data-f="cancelado">Cancelados</button>
+    </div>
+    <div class="fila" id="fila"></div>
+  </section>
+
+  <section id="aba-produtos" hidden>
+    <p style="color:var(--cinza)">Ative/desative itens do cardápio e ajuste os preços ilustrativos. As mudanças valem na hora no app do cliente.</p>
+    <div style="overflow-x:auto"><table id="tabela-produtos"></table></div>
+  </section>
+
+  <section id="aba-cupons" hidden>
+    <form id="form-cupom" class="cartao" style="display:grid;gap:.8rem">
+      <h3 style="margin:0">Novo cupom</h3>
+      <div class="form-grade">
+        <label>Código<input id="cp-codigo" placeholder="EX.: PIZZA20" style="text-transform:uppercase"></label>
+        <label>Tipo<select id="cp-tipo"><option value="percent">% de desconto</option><option value="freeDelivery">Entrega grátis</option></select></label>
+        <label>Valor (%)<input id="cp-valor" type="number" min="0" max="90" value="10"></label>
+        <label>Pedido mínimo (R$)<input id="cp-minimo" type="number" min="0" step="0.01" value="0"></label>
+        <label class="inteiro">Descrição<input id="cp-label" placeholder="Ex.: 20% de desconto"></label>
+      </div>
+      <p class="erro" id="cp-erro"></p>
+      <button class="btn" style="justify-self:start">Criar cupom</button>
+    </form>
+    <div style="overflow-x:auto"><table id="tabela-cupons"></table></div>
+  </section>
+</main>
+
+<div class="modal-fundo" id="modal-fundo"></div>
+<div class="modal" id="modal-pedido">
+  <header><h2 id="mp-titulo"></h2><button class="fechar" id="mp-fechar">×</button></header>
+  <div class="corpo" id="mp-corpo"></div>
+  <footer id="mp-acoes"></footer>
+</div>
+<div id="comprovante" hidden></div>
+
+<footer class="rodape-app">Painel demonstrativo criado pela <strong>Kevin S Tech</strong> — valores ilustrativos da demonstração.</footer>
+<script>
+// SuCasa Pizzaria — API de demonstração 100% no navegador (Kevin S Tech)
+//
+// Versão estática/publicável da demo: intercepta as chamadas fetch para
+// /api/* (que na versão local vão para o servidor Node em sistema/server.js)
+// e responde localmente, guardando tudo no localStorage deste navegador.
+// Assim o site + pedidos + painel funcionam em hospedagem estática
+// (ex.: GitHub Pages), sem servidor.
+//
+// ATENÇÃO: é só uma demonstração. Preços/taxas são ilustrativos, nenhum
+// pagamento é processado e nenhum pedido chega à pizzaria. Os dados ficam
+// apenas no navegador do visitante: o painel admin só enxerga pedidos feitos
+// no mesmo aparelho/navegador. Login demo documentado: admin / sucasa123.
+(function () {
+  'use strict';
+
+  var DB_KEY = 'sucasa-demo-db-v1';
+  var ADMIN_USER = 'admin';      // login de demonstração (documentado)
+  var ADMIN_PASS = 'sucasa123';  // login de demonstração (documentado)
+  var STATUS_FLOW = ['recebido', 'preparo', 'saiu', 'entregue'];
+  // Avanço automático do pedido na demo (se o admin não mexer nele):
+  // preparo após ~20s, saiu para entrega após ~50s, entregue após ~90s.
+  var AUTO_ADVANCE = [[20, 'preparo'], [50, 'saiu'], [90, 'entregue']];
+
+  var SIZES = [ // delta sobre o preço base (pizza grande) — valores ilustrativos
+    { id: 'brotinho', label: 'Brotinho (4 fatias)', delta: -16 },
+    { id: 'media', label: 'Média (6 fatias)', delta: -8 },
+    { id: 'grande', label: 'Grande (8 fatias)', delta: 0 },
+    { id: 'familia', label: 'Família (12 fatias)', delta: 18 }
+  ];
+  var CRUSTS = [
+    { id: 'sem', label: 'Sem borda recheada', price: 0 },
+    { id: 'catupiry', label: 'Borda de Catupiry', price: 12 },
+    { id: 'cheddar', label: 'Borda de cheddar', price: 12 },
+    { id: 'chocolate', label: 'Borda de chocolate', price: 14 }
+  ];
+  var EXTRAS = [
+    { id: 'bacon', label: 'Bacon crocante', price: 8 },
+    { id: 'catupiry', label: 'Catupiry extra', price: 7 },
+    { id: 'queijo', label: 'Queijo extra', price: 9 },
+    { id: 'azeitona', label: 'Azeitonas', price: 4 },
+    { id: 'cebola', label: 'Cebola', price: 3 },
+    { id: 'oregano', label: 'Orégano extra', price: 0 }
+  ];
+
+  // Cardápio ilustrativo da demonstração (mesmos dados de sistema/seed-products.json)
+  var SEED_PRODUCTS = [
+  {
+    "active": true,
+    "category": "Pizzas Salgadas",
+    "desc": "Molho de tomate, mussarela, calabresa fatiada e cebola.",
+    "emoji": "🍕",
+    "id": "calabresa",
+    "name": "Pizza Calabresa",
+    "pizza": true,
+    "price": 54.9,
+    "tag": "Clássica"
+  },
+  {
+    "active": true,
+    "category": "Pizzas Salgadas",
+    "desc": "Molho de tomate, mussarela, tomate fresco e manjericão.",
+    "emoji": "🌿",
+    "id": "marguerita",
+    "name": "Pizza Marguerita",
+    "pizza": true,
+    "price": 50.9,
+    "tag": "Leve"
+  },
+  {
+    "active": true,
+    "category": "Pizzas Salgadas",
+    "desc": "Frango desfiado temperado com catupiry cremoso sobre mussarela.",
+    "emoji": "🍗",
+    "id": "frango-catupiry",
+    "name": "Pizza Frango com Catupiry",
+    "pizza": true,
+    "price": 58.9,
+    "tag": "Favorita"
+  },
+  {
+    "active": true,
+    "category": "Pizzas Salgadas",
+    "desc": "Presunto, ovo, cebola, pimentão, azeitona e mussarela.",
+    "emoji": "🫑",
+    "id": "portuguesa",
+    "name": "Pizza Portuguesa",
+    "pizza": true,
+    "price": 57.9,
+    "tag": "Completa"
+  },
+  {
+    "active": true,
+    "category": "Pizzas Salgadas",
+    "desc": "Mussarela, catupiry, parmesão e gorgonzola.",
+    "emoji": "🧀",
+    "id": "quatro-queijos",
+    "name": "Pizza Quatro Queijos",
+    "pizza": true,
+    "price": 59.9,
+    "tag": "Cremosa"
+  },
+  {
+    "active": true,
+    "category": "Pizzas Salgadas",
+    "desc": "Presunto, mussarela, tomate e orégano.",
+    "emoji": "🍅",
+    "id": "bauru",
+    "name": "Pizza Bauru",
+    "pizza": true,
+    "price": 52.9,
+    "tag": ""
+  },
+  {
+    "active": true,
+    "category": "Pizzas Salgadas",
+    "desc": "Abobrinha, pimentão, cebola roxa, tomate e mussarela.",
+    "emoji": "🥦",
+    "id": "vegetariana",
+    "name": "Pizza Vegetariana",
+    "pizza": true,
+    "price": 53.9,
+    "tag": "Vegetariana"
+  },
+  {
+    "active": true,
+    "category": "Pizzas Doces",
+    "desc": "Massa doce com brigadeiro cremoso e granulado.",
+    "emoji": "🍫",
+    "id": "brigadeiro",
+    "name": "Pizza de Brigadeiro",
+    "pizza": true,
+    "price": 44.9,
+    "tag": "Doce"
+  },
+  {
+    "active": true,
+    "category": "Pizzas Doces",
+    "desc": "Mussarela com goiabada cremosa.",
+    "emoji": "🍓",
+    "id": "romeu-julieta",
+    "name": "Pizza Romeu e Julieta",
+    "pizza": true,
+    "price": 46.9,
+    "tag": ""
+  },
+  {
+    "active": true,
+    "category": "Pizzas Doces",
+    "desc": "Banana, açúcar, canela e mussarela.",
+    "emoji": "🍌",
+    "id": "banana-canela",
+    "name": "Pizza Banana com Canela",
+    "pizza": true,
+    "price": 43.9,
+    "tag": ""
+  },
+  {
+    "active": true,
+    "category": "Esfihas",
+    "desc": "Esfiha aberta de carne temperada.",
+    "emoji": "🥟",
+    "id": "esfiha-carne",
+    "name": "Esfiha de Carne",
+    "pizza": false,
+    "price": 9.9,
+    "tag": ""
+  },
+  {
+    "active": true,
+    "category": "Esfihas",
+    "desc": "Esfiha aberta de queijo derretido.",
+    "emoji": "🥟",
+    "id": "esfiha-queijo",
+    "name": "Esfiha de Queijo",
+    "pizza": false,
+    "price": 9.9,
+    "tag": ""
+  },
+  {
+    "active": true,
+    "category": "Esfihas",
+    "desc": "Esfiha aberta de frango desfiado.",
+    "emoji": "🥟",
+    "id": "esfiha-frango",
+    "name": "Esfiha de Frango",
+    "pizza": false,
+    "price": 10.9,
+    "tag": ""
+  },
+  {
+    "active": true,
+    "category": "Entradas",
+    "desc": "Porção crocante para acompanhar.",
+    "emoji": "🍟",
+    "id": "batata-frita",
+    "name": "Batata Frita",
+    "pizza": false,
+    "price": 24.9,
+    "tag": "Para dividir"
+  },
+  {
+    "active": true,
+    "category": "Entradas",
+    "desc": "Bolinhos dourados e crocantes.",
+    "emoji": "🧀",
+    "id": "bolinho-queijo",
+    "name": "Bolinho de Queijo (10 un.)",
+    "pizza": false,
+    "price": 22.9,
+    "tag": ""
+  },
+  {
+    "active": true,
+    "category": "Bebidas",
+    "desc": "Refrigerante gelado 2 litros.",
+    "emoji": "🥤",
+    "id": "coca-2l",
+    "name": "Coca-Cola 2L",
+    "pizza": false,
+    "price": 14.9,
+    "tag": ""
+  },
+  {
+    "active": true,
+    "category": "Bebidas",
+    "desc": "Refrigerante gelado 2 litros.",
+    "emoji": "🥤",
+    "id": "guarana-2l",
+    "name": "Guaraná 2L",
+    "pizza": false,
+    "price": 12.9,
+    "tag": ""
+  },
+  {
+    "active": true,
+    "category": "Bebidas",
+    "desc": "Suco natural de laranja.",
+    "emoji": "🍊",
+    "id": "suco-laranja",
+    "name": "Suco de Laranja 500ml",
+    "pizza": false,
+    "price": 11.9,
+    "tag": "Natural"
+  },
+  {
+    "active": true,
+    "category": "Bebidas",
+    "desc": "Com ou sem gás.",
+    "emoji": "💧",
+    "id": "agua",
+    "name": "Água Mineral 500ml",
+    "pizza": false,
+    "price": 4.9,
+    "tag": ""
+  },
+  {
+    "active": true,
+    "category": "Sobremesas",
+    "desc": "Bolinho quente de chocolate com sorvete.",
+    "emoji": "🍦",
+    "id": "petit-gateau",
+    "name": "Petit Gâteau",
+    "pizza": false,
+    "price": 21.9,
+    "tag": ""
+  },
+  {
+    "active": true,
+    "category": "Sobremesas",
+    "desc": "Pudim de leite condensado, fatia generosa.",
+    "emoji": "🍮",
+    "id": "pudim",
+    "name": "Pudim da Casa",
+    "pizza": false,
+    "price": 13.9,
+    "tag": "Caseiro"
+  }
+];
+
+  // ---------- Armazenamento (localStorage, com reserva em memória) ----------
+  var memoryStore = {};
+  var storage = {
+    get: function (k) {
+      try { return window.localStorage.getItem(k); }
+      catch (e) { return Object.prototype.hasOwnProperty.call(memoryStore, k) ? memoryStore[k] : null; }
+    },
+    set: function (k, v) {
+      try { window.localStorage.setItem(k, v); } catch (e) { memoryStore[k] = v; }
+    },
+    remove: function (k) {
+      try { window.localStorage.removeItem(k); } catch (e) { delete memoryStore[k]; }
+    }
+  };
+
+  function seed() {
+    var now = Date.now();
+    function item(name, size, unit, qty, extras) {
+      return { productId: 'demo', name: name, size: size, crust: 'Sem borda recheada',
+               extras: extras || [], obs: '', qty: qty, unitPrice: unit,
+               lineTotal: +(unit * qty).toFixed(2) };
+    }
+    function mk(min, status, nome, tel, tipo, bairro, pag, items, sub, taxa, desc) {
+      return {
+        id: 0, code: '', status: status, createdAt: new Date(now - min * 60000).toISOString(),
+        customer: { name: nome, phone: tel },
+        delivery: tipo === 'delivery'
+          ? { type: 'delivery', neighborhood: bairro, street: 'Rua das Flores', number: '123', complement: '', reference: '' }
+          : { type: 'retirada' },
+        payment: { method: pag, changeFor: null },
+        items: items, coupon: null,
+        totals: { subtotal: sub, deliveryFee: taxa, discount: desc, total: +(sub + taxa - desc).toFixed(2) },
+        history: [{ status: 'recebido', at: new Date(now - min * 60000).toISOString() }]
+          .concat(status !== 'recebido' ? [{ status: status, at: new Date(now - (min - 5) * 60000).toISOString() }] : []),
+        demo: true
+      };
+    }
+    var orders = [
+      mk(8, 'recebido', 'Maria Clara (exemplo)', '(19) 98888-0001', 'delivery', 'Centro', 'pix',
+         [item('Pizza Calabresa', 'Grande (8 fatias)', 54.9, 1), item('Coca-Cola 2L', null, 14.9, 1)], 69.8, 5, 0),
+      mk(22, 'preparo', 'João Pedro (exemplo)', '(19) 98888-0002', 'retirada', null, 'cartao',
+         [item('Pizza Frango com Catupiry', 'Família (12 fatias)', 72.9, 1, [{ name: 'Bacon crocante', price: 8 }])], 80.9, 0, 0),
+      mk(55, 'entregue', 'Ana Beatriz (exemplo)', '(19) 98888-0003', 'delivery', 'Vila Paraíso', 'dinheiro',
+         [item('Pizza Marguerita', 'Média (6 fatias)', 42.9, 1), item('Pizza de Brigadeiro', 'Brotinho (4 fatias)', 27.9, 1)], 70.8, 7, 7.08)
+    ];
+    orders.forEach(function (o, i) { o.id = 1001 + i; o.code = '#' + o.id; });
+    return {
+      seq: 1004,
+      products: JSON.parse(JSON.stringify(SEED_PRODUCTS)),
+      coupons: [
+        { code: 'BEMVINDO10', type: 'percent', value: 10, minOrder: 0, active: true, label: '10% de desconto' },
+        { code: 'SUCASA15', type: 'percent', value: 15, minOrder: 80, active: true, label: '15% em pedidos acima de R$ 80' },
+        { code: 'FRETEGRATIS', type: 'freeDelivery', value: 0, minOrder: 60, active: true, label: 'Entrega grátis acima de R$ 60' }
+      ],
+      neighborhoods: [
+        { name: 'Centro', fee: 5, eta: '30–45 min' },
+        { name: 'Vila Paraíso', fee: 7, eta: '35–50 min' },
+        { name: 'Jardim Novo', fee: 7, eta: '35–50 min' },
+        { name: 'Parque Cidade Nova', fee: 9, eta: '40–55 min' },
+        { name: 'Jardim Itacolomy', fee: 9, eta: '40–55 min' },
+        { name: 'Chácara Alvorada', fee: 11, eta: '45–60 min' },
+        { name: 'Jardim Santa Terezinha', fee: 8, eta: '40–55 min' },
+        { name: 'Outro bairro (confirmar)', fee: 12, eta: 'a combinar' }
+      ],
+      orders: orders,
+      tokens: []
+    };
+  }
+
+  function saveDb(db) { storage.set(DB_KEY, JSON.stringify(db)); }
+
+  // Recarrega do localStorage a cada chamada: assim a aba do cliente e a aba
+  // do painel (mesmo navegador) enxergam os pedidos uma da outra.
+  function loadDb() {
+    var db = null;
+    try { db = JSON.parse(storage.get(DB_KEY) || 'null'); } catch (e) { db = null; }
+    if (!db || !Array.isArray(db.products) || !Array.isArray(db.orders) ||
+        !Array.isArray(db.coupons) || !Array.isArray(db.neighborhoods)) {
+      db = seed(); refreshDemoOrders(db); saveDb(db); return db;
+    }
+    if (!Array.isArray(db.tokens)) db.tokens = [];
+    if (!db.seq) db.seq = 1004;
+    var changed = refreshDemoOrders(db);
+    if (advanceOrders(db)) changed = true;
+    if (changed) saveDb(db);
+    return db;
+  }
+
+  // Pedidos de exemplo de um dia anterior voltam a parecer "de hoje",
+  // para as métricas e a fila do painel continuarem fazendo sentido.
+  function refreshDemoOrders(db) {
+    var today = new Date().toDateString(), changed = false;
+    var offsets = { 1001: [8, 'recebido'], 1002: [22, 'preparo'], 1003: [55, 'entregue'] };
+    db.orders.forEach(function (o) {
+      var spec = o.demo && offsets[o.id];
+      if (!spec || new Date(o.createdAt).toDateString() === today) return;
+      var startOfToday = new Date(); startOfToday.setHours(0, 1, 0, 0);
+      var created = Math.max(Date.now() - spec[0] * 60000, startOfToday.getTime());
+      o.createdAt = new Date(created).toISOString();
+      o.status = spec[1];
+      o.history = [{ status: 'recebido', at: o.createdAt }];
+      if (spec[1] !== 'recebido') {
+        o.history.push({ status: spec[1],
+          at: new Date(Math.min(created + 5 * 60000, Date.now())).toISOString() });
+      }
+      changed = true;
+    });
+    return changed;
+  }
+
+  // Pedido criado pelo visitante avança sozinho com o tempo (preparo ~20s,
+  // saiu ~50s, entregue ~90s), a menos que o admin avance/cancele antes
+  // (aí autoAdvance vira false e quem manda é o painel).
+  function advanceOrders(db) {
+    var now = Date.now(), changed = false;
+    db.orders.forEach(function (o) {
+      if (!o.autoAdvance || STATUS_FLOW.indexOf(o.status) < 0 || o.status === 'entregue') return;
+      var created = new Date(o.createdAt).getTime();
+      AUTO_ADVANCE.forEach(function (step) {
+        var at = created + step[0] * 1000;
+        if (now >= at && STATUS_FLOW.indexOf(o.status) < STATUS_FLOW.indexOf(step[1])) {
+          o.status = step[1];
+          if (!o.history.some(function (h) { return h.status === step[1]; })) {
+            o.history.push({ status: step[1], at: new Date(at).toISOString() });
+          }
+          changed = true;
+        }
+      });
+    });
+    return changed;
+  }
+
+  // ---------- Regras (mesmas do servidor Node da demo local) ----------
+  function money(n) { return Math.round(n * 100) / 100; }
+
+  function priceItem(db, raw) {
+    var p = db.products.find(function (x) { return x.id === raw.productId; });
+    if (!p || !p.active) return null;
+    var unit = p.price, sizeLabel = null, crustLabel = null, extras = [];
+    if (p.pizza) {
+      var size = SIZES.find(function (s) { return s.id === raw.size; }) || SIZES[2];
+      unit += size.delta; sizeLabel = size.label;
+      var crust = CRUSTS.find(function (c) { return c.id === raw.crust; }) || CRUSTS[0];
+      unit += crust.price; crustLabel = crust.label;
+      (raw.extras || []).forEach(function (id) {
+        var e = EXTRAS.find(function (x) { return x.id === id; });
+        if (e) { unit += e.price; extras.push({ name: e.label, price: e.price }); }
+      });
+    }
+    var qty = Math.max(1, Math.min(20, parseInt(raw.qty, 10) || 1));
+    unit = money(unit);
+    return { productId: p.id, name: p.name, size: sizeLabel, crust: crustLabel, extras: extras,
+             obs: String(raw.obs || '').slice(0, 200), qty: qty, unitPrice: unit,
+             lineTotal: money(unit * qty) };
+  }
+
+  function applyCoupon(db, code, subtotal, fee) {
+    if (!code) return { discount: 0, fee: fee, coupon: null };
+    var c = db.coupons.find(function (x) {
+      return x.code === String(code).toUpperCase().trim() && x.active;
+    });
+    if (!c) return { error: 'Cupom inválido ou inativo.' };
+    if (subtotal < c.minOrder) {
+      return { error: 'Cupom válido para pedidos acima de R$ ' + c.minOrder.toFixed(2).replace('.', ',') + '.' };
+    }
+    var discount = 0;
+    if (c.type === 'percent') discount = money(subtotal * c.value / 100);
+    if (c.type === 'freeDelivery') fee = 0;
+    return { discount: discount, fee: fee, coupon: { code: c.code, label: c.label } };
+  }
+
+  function makeToken() {
+    var bytes = new Uint8Array(24);
+    if (window.crypto && window.crypto.getRandomValues) window.crypto.getRandomValues(bytes);
+    else for (var i = 0; i < bytes.length; i++) bytes[i] = Math.floor(Math.random() * 256);
+    return Array.prototype.map.call(bytes, function (b) {
+      return ('0' + b.toString(16)).slice(-2);
+    }).join('');
+  }
+
+  // ---------- Roteador /api/* ----------
+  function handle(method, path, body, headers) {
+    var db = loadDb();
+    var m;
+    function ok(status, data) { return { status: status, data: data }; }
+    function err(status, msg) { return { status: status, data: { error: msg } }; }
+
+    if (path === '/api/menu' && method === 'GET') {
+      return ok(200, { products: db.products, sizes: SIZES, crusts: CRUSTS,
+                       extras: EXTRAS, neighborhoods: db.neighborhoods });
+    }
+    if (path === '/api/coupon' && method === 'POST') {
+      var r = applyCoupon(db, body.code, +body.subtotal || 0, +body.fee || 0);
+      return r.error ? err(400, r.error) : ok(200, r);
+    }
+    if (path === '/api/orders' && method === 'POST') {
+      if (!body.customer || !String(body.customer.name || '').trim() ||
+          !String(body.customer.phone || '').trim()) {
+        return err(400, 'Informe nome e telefone.');
+      }
+      var items = (body.items || []).map(function (i) { return priceItem(db, i); })
+        .filter(Boolean);
+      if (!items.length) return err(400, 'Carrinho vazio.');
+      var subtotal = money(items.reduce(function (s, i) { return s + i.lineTotal; }, 0));
+      var fee = 0, delivery = { type: 'retirada' };
+      if (body.delivery && body.delivery.type === 'delivery') {
+        var n = db.neighborhoods.find(function (x) { return x.name === body.delivery.neighborhood; });
+        if (!n || !String(body.delivery.street || '').trim() ||
+            !String(body.delivery.number || '').trim()) {
+          return err(400, 'Informe bairro, rua e número para entrega.');
+        }
+        fee = n.fee;
+        delivery = { type: 'delivery', neighborhood: n.name, eta: n.eta,
+          street: String(body.delivery.street).trim(),
+          number: String(body.delivery.number).trim(),
+          complement: String(body.delivery.complement || '').trim(),
+          reference: String(body.delivery.reference || '').trim() };
+      }
+      var cp = applyCoupon(db, body.coupon, subtotal, fee);
+      if (cp.error) return err(400, cp.error);
+      var nowIso = new Date().toISOString();
+      var order = {
+        id: db.seq, code: '#' + db.seq, status: 'recebido', createdAt: nowIso,
+        customer: { name: String(body.customer.name).trim(),
+                    phone: String(body.customer.phone).trim() },
+        delivery: delivery,
+        payment: {
+          method: ['pix', 'cartao', 'dinheiro'].indexOf(body.payment && body.payment.method) >= 0
+            ? body.payment.method : 'pix',
+          changeFor: body.payment && body.payment.method === 'dinheiro'
+            ? (+body.payment.changeFor || null) : null
+        },
+        items: items, coupon: cp.coupon,
+        totals: { subtotal: subtotal, deliveryFee: cp.fee, discount: cp.discount,
+                  total: money(subtotal + cp.fee - cp.discount) },
+        history: [{ status: 'recebido', at: nowIso }],
+        autoAdvance: true // avança sozinho na demo, salvo intervenção do admin
+      };
+      db.seq++; db.orders.unshift(order); saveDb(db);
+      return ok(201, order);
+    }
+    m = path.match(/^\/api\/orders\/(\d+)$/);
+    if (m && method === 'GET') {
+      var found = db.orders.find(function (x) { return x.id === +m[1]; });
+      return found ? ok(200, found) : err(404, 'Pedido não encontrado.');
+    }
+
+    // ----- Admin -----
+    if (path === '/api/admin/login' && method === 'POST') {
+      if (body.user === ADMIN_USER && body.pass === ADMIN_PASS) {
+        var token = makeToken();
+        db.tokens.push(token); saveDb(db);
+        return ok(200, { token: token });
+      }
+      return err(401, 'Usuário ou senha incorretos.');
+    }
+    if (path.indexOf('/api/admin/') === 0) {
+      var auth = String(headers.authorization || '').replace(/^Bearer\s+/i, '');
+      if (db.tokens.indexOf(auth) < 0) return err(401, 'Não autorizado.');
+
+      if (path === '/api/admin/orders' && method === 'GET') return ok(200, { orders: db.orders });
+      if (path === '/api/admin/metrics' && method === 'GET') {
+        var today = new Date().toDateString();
+        var todays = db.orders.filter(function (o) {
+          return new Date(o.createdAt).toDateString() === today && o.status !== 'cancelado';
+        });
+        var revenue = money(todays.reduce(function (s, o) { return s + o.totals.total; }, 0));
+        return ok(200, {
+          ordersToday: todays.length, revenue: revenue,
+          avgTicket: todays.length ? money(revenue / todays.length) : 0,
+          pending: db.orders.filter(function (o) {
+            return ['recebido', 'preparo', 'saiu'].indexOf(o.status) >= 0;
+          }).length,
+          cancelled: db.orders.filter(function (o) { return o.status === 'cancelado'; }).length
+        });
+      }
+      m = path.match(/^\/api\/admin\/orders\/(\d+)\/status$/);
+      if (m && method === 'PATCH') {
+        var order2 = db.orders.find(function (x) { return x.id === +m[1]; });
+        if (!order2) return err(404, 'Pedido não encontrado.');
+        var next = body.status;
+        var valid = next === 'cancelado' ||
+          STATUS_FLOW.indexOf(next) === STATUS_FLOW.indexOf(order2.status) + 1;
+        if (!valid) return err(400, 'Transição inválida: ' + order2.status + ' → ' + next + '.');
+        order2.status = next;
+        order2.autoAdvance = false; // admin assumiu: para o avanço automático
+        order2.history.push({ status: next, at: new Date().toISOString() });
+        saveDb(db);
+        return ok(200, order2);
+      }
+      if (path === '/api/admin/products' && method === 'GET') return ok(200, { products: db.products });
+      m = path.match(/^\/api\/admin\/products\/([\w-]+)$/);
+      if (m && method === 'PATCH') {
+        var prod = db.products.find(function (x) { return x.id === m[1]; });
+        if (!prod) return err(404, 'Produto não encontrado.');
+        if (typeof body.active === 'boolean') prod.active = body.active;
+        if (body.price != null && +body.price > 0) prod.price = money(+body.price);
+        saveDb(db);
+        return ok(200, prod);
+      }
+      if (path === '/api/admin/coupons' && method === 'GET') return ok(200, { coupons: db.coupons });
+      if (path === '/api/admin/coupons' && method === 'POST') {
+        var code = String(body.code || '').toUpperCase().trim();
+        if (!code || db.coupons.some(function (c) { return c.code === code; })) {
+          return err(400, 'Código inválido ou já existe.');
+        }
+        var coupon = { code: code,
+          type: body.type === 'freeDelivery' ? 'freeDelivery' : 'percent',
+          value: Math.max(0, Math.min(90, +body.value || 0)),
+          minOrder: Math.max(0, +body.minOrder || 0),
+          active: true, label: String(body.label || code).slice(0, 80) };
+        db.coupons.push(coupon); saveDb(db);
+        return ok(201, coupon);
+      }
+      m = path.match(/^\/api\/admin\/coupons\/([\w-]+)$/);
+      if (m && (method === 'PATCH' || method === 'DELETE')) {
+        var idx = db.coupons.findIndex(function (c) { return c.code === m[1]; });
+        if (idx < 0) return err(404, 'Cupom não encontrado.');
+        if (method === 'DELETE') db.coupons.splice(idx, 1);
+        else if (typeof body.active === 'boolean') db.coupons[idx].active = body.active;
+        saveDb(db);
+        return ok(200, { ok: true });
+      }
+    }
+    return err(404, 'Rota não encontrada.');
+  }
+
+  // ---------- Interceptação do fetch ----------
+  function normalizeHeaders(input, opts) {
+    var out = {};
+    function add(k, v) { out[String(k).toLowerCase()] = v; }
+    function consume(h) {
+      if (!h) return;
+      if (typeof h.forEach === 'function') h.forEach(function (v, k) { add(k, v); });
+      else if (Array.isArray(h)) h.forEach(function (pair) { add(pair[0], pair[1]); });
+      else Object.keys(h).forEach(function (k) { add(k, h[k]); });
+    }
+    if (input && typeof input === 'object') consume(input.headers);
+    if (opts) consume(opts.headers);
+    return out;
+  }
+
+  function apiPathOf(url) {
+    var pathname;
+    try {
+      pathname = new URL(String(url), window.location.href).pathname;
+    } catch (e) {
+      pathname = String(url).split('?')[0];
+    }
+    var i = pathname.indexOf('/api/');
+    return i >= 0 ? pathname.slice(i) : null;
+  }
+
+  var originalFetch = window.fetch ? window.fetch.bind(window) : null;
+
+  window.fetch = function (input, opts) {
+    opts = opts || {};
+    var url = (input && typeof input === 'object' && input.url) ? input.url : input;
+    var path = apiPathOf(url);
+    if (!path) {
+      if (!originalFetch) return Promise.reject(new Error('fetch indisponível'));
+      return originalFetch(input, opts);
+    }
+    var method = String(opts.method ||
+      (input && typeof input === 'object' && input.method) || 'GET').toUpperCase();
+    var headers = normalizeHeaders(input, opts);
+
+    var bodyPromise;
+    if (typeof opts.body === 'string') bodyPromise = Promise.resolve(opts.body);
+    else if (opts.body != null) bodyPromise = Promise.resolve(String(opts.body));
+    else if (input && typeof input === 'object' && typeof input.clone === 'function' &&
+             method !== 'GET' && method !== 'HEAD') {
+      bodyPromise = input.clone().text().catch(function () { return ''; });
+    } else bodyPromise = Promise.resolve('');
+
+    return bodyPromise.then(function (text) {
+      var body = {};
+      try { body = text ? JSON.parse(text) : {}; } catch (e) { body = {}; }
+      var result;
+      try {
+        result = handle(method, path, body, headers);
+      } catch (e) {
+        result = { status: 500, data: { error: 'Erro interno: ' + e.message } };
+      }
+      // Latência curtinha, só para a demo parecer uma chamada de verdade.
+      return new Promise(function (resolve) { setTimeout(resolve, 50); }).then(function () {
+        return new Response(JSON.stringify(result.data), {
+          status: result.status,
+          headers: { 'Content-Type': 'application/json; charset=utf-8',
+                     'Cache-Control': 'no-store' }
+        });
+      });
+    });
+  };
+
+  // Utilidade para zerar a demonstração neste navegador (console):
+  //   __sucasaDemo.reset()  e recarregue a página.
+  window.__sucasaDemo = {
+    reset: function () {
+      storage.remove(DB_KEY);
+      try {
+        window.localStorage.removeItem('sucasa-cart');
+        window.localStorage.removeItem('sucasa-ultimo-pedido');
+        window.sessionStorage.removeItem('sucasa-admin-token');
+      } catch (e) { /* sem storage: nada a limpar */ }
+    }
+  };
+})();
+
+</script>
+<script>
+// SuCasa Pizzaria — painel administrativo/cozinha (demonstração Kevin S Tech)
+const $ = s => document.querySelector(s);
+const fmt = n => n.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const STATUS_LABEL = { recebido: '🧾 Recebido', preparo: '👩‍🍳 Em preparo', saiu: '🛵 Saiu p/ entrega', entregue: '🎉 Entregue', cancelado: '❌ Cancelado' };
+const PROXIMO = { recebido: ['preparo', '👩‍🍳 Começar preparo'], preparo: ['saiu', '🛵 Saiu para entrega'], saiu: ['entregue', '🎉 Marcar entregue'] };
+const PAG = { pix: 'Pix', cartao: 'Cartão', dinheiro: 'Dinheiro' };
+let token = sessionStorage.getItem('sucasa-admin-token') || '';
+let pedidos = [], filtro = 'ativos', pollTimer = null;
+
+async function api(path, opts = {}) {
+  const r = await fetch(path, { ...opts, headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token, ...(opts.headers || {}) } });
+  const data = await r.json().catch(() => ({}));
+  if (r.status === 401) { sair(); throw new Error('Sessão expirada. Entre de novo.'); }
+  if (!r.ok) throw new Error(data.error || 'Erro na requisição.');
+  return data;
+}
+function sair() {
+  token = ''; sessionStorage.removeItem('sucasa-admin-token');
+  clearInterval(pollTimer);
+  $('#painel').hidden = true; $('#login-box').hidden = false; $('#sair').hidden = true;
+}
+$('#sair').onclick = e => { e.preventDefault(); sair(); };
+
+$('#login-box').onsubmit = async e => {
+  e.preventDefault();
+  const erro = $('#login-erro'); erro.classList.remove('visivel');
+  try {
+    const r = await fetch('/api/admin/login', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ user: $('#login-user').value, pass: $('#login-pass').value }) });
+    const data = await r.json();
+    if (!r.ok) throw new Error(data.error);
+    token = data.token; sessionStorage.setItem('sucasa-admin-token', token);
+    entrar();
+  } catch (err) { erro.textContent = err.message; erro.classList.add('visivel'); }
+};
+
+async function entrar() {
+  $('#login-box').hidden = true; $('#painel').hidden = false; $('#sair').hidden = false;
+  await atualizarTudo();
+  clearInterval(pollTimer);
+  pollTimer = setInterval(async () => { await carregarPedidos(); await carregarMetricas(); }, 5000);
+}
+async function atualizarTudo() { await Promise.all([carregarMetricas(), carregarPedidos(), carregarProdutos(), carregarCupons()]); }
+
+async function carregarMetricas() {
+  const m = await api('/api/admin/metrics');
+  $('#metricas').innerHTML = `
+    <div class="metrica"><small>Pedidos hoje</small><strong>${m.ordersToday}</strong></div>
+    <div class="metrica"><small>Faturamento do dia (ilustrativo)</small><strong>${fmt(m.revenue)}</strong></div>
+    <div class="metrica"><small>Ticket médio</small><strong>${fmt(m.avgTicket)}</strong></div>
+    <div class="metrica"><small>Em andamento agora</small><strong>${m.pending}</strong></div>
+    <div class="metrica"><small>Cancelados</small><strong>${m.cancelled}</strong></div>`;
+}
+
+const hora = s => new Date(s).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+function resumoItens(o) {
+  return o.items.map(i => `<li>${i.qty}× ${esc(i.name)}${i.size ? ` (${esc(i.size.split(' (')[0])})` : ''}${i.obs ? ` — <em>${esc(i.obs)}</em>` : ''}</li>`).join('');
+}
+async function carregarPedidos() {
+  pedidos = (await api('/api/admin/orders')).orders;
+  const visiveis = pedidos.filter(o =>
+    filtro === 'todos' ? true :
+    filtro === 'ativos' ? ['recebido', 'preparo', 'saiu'].includes(o.status) :
+    o.status === filtro);
+  $('#fila').innerHTML = visiveis.length ? visiveis.map(o => `
+    <article class="pedido ${o.status}">
+      <header><strong>${o.code}</strong><span class="status-chip">${STATUS_LABEL[o.status]}</span></header>
+      <div>👤 ${esc(o.customer.name)} · ${esc(o.customer.phone)}<br>
+      <small style="color:var(--cinza)">${hora(o.createdAt)} · ${o.delivery.type === 'delivery'
+        ? `🛵 ${esc(o.delivery.street)}, ${esc(o.delivery.number)} — ${esc(o.delivery.neighborhood)}`
+        : '🏠 Retirada no balcão'} · ${PAG[o.payment.method]}${o.payment.changeFor ? ` (troco p/ ${fmt(o.payment.changeFor)})` : ''}</small></div>
+      <ul>${resumoItens(o)}</ul>
+      <div style="display:flex;justify-content:space-between"><span>Total</span><strong>${fmt(o.totals.total)}</strong></div>
+      <div class="acoes">
+        ${PROXIMO[o.status] ? `<button class="btn btn-verde btn-pequeno" data-avancar="${o.id}">${o.delivery.type === 'retirada' && o.status === 'preparo' ? '✅ Pronto p/ retirar' : PROXIMO[o.status][1]}</button>` : ''}
+        <button class="btn btn-claro btn-pequeno" data-detalhes="${o.id}">Detalhes</button>
+        <button class="btn btn-claro btn-pequeno" data-imprimir="${o.id}">🖨️ Imprimir</button>
+        ${['recebido', 'preparo'].includes(o.status) ? `<button class="btn btn-claro btn-pequeno" data-cancelar="${o.id}" style="color:var(--vermelho)">Cancelar</button>` : ''}
+      </div>
+    </article>`).join('')
+    : '<p class="vazio">Nenhum pedido aqui por enquanto 🍕</p>';
+  document.querySelectorAll('[data-avancar]').forEach(b => b.onclick = () => mudarStatus(+b.dataset.avancar));
+  document.querySelectorAll('[data-cancelar]').forEach(b => b.onclick = () => {
+    if (confirm('Cancelar este pedido?')) mudarStatus(+b.dataset.cancelar, 'cancelado');
+  });
+  document.querySelectorAll('[data-detalhes]').forEach(b => b.onclick = () => detalhes(+b.dataset.detalhes));
+  document.querySelectorAll('[data-imprimir]').forEach(b => b.onclick = () => imprimir(+b.dataset.imprimir));
+}
+async function mudarStatus(id, status) {
+  const o = pedidos.find(x => x.id === id);
+  const destino = status || PROXIMO[o.status][0];
+  try {
+    await api(`/api/admin/orders/${id}/status`, { method: 'PATCH', body: JSON.stringify({ status: destino }) });
+    await Promise.all([carregarPedidos(), carregarMetricas()]);
+    if (!$('#modal-pedido').classList.contains('aberta')) return;
+    detalhes(id);
+  } catch (e) { alert(e.message); }
+}
+function detalhes(id) {
+  const o = pedidos.find(x => x.id === id);
+  if (!o) return;
+  $('#mp-titulo').textContent = `Pedido ${o.code} — ${STATUS_LABEL[o.status]}`;
+  $('#mp-corpo').innerHTML = `
+    <p style="margin:0">👤 <strong>${esc(o.customer.name)}</strong> · ${esc(o.customer.phone)}<br>
+    🕐 Feito às ${hora(o.createdAt)}<br>
+    ${o.delivery.type === 'delivery'
+      ? `🛵 Entrega: ${esc(o.delivery.street)}, ${esc(o.delivery.number)}${o.delivery.complement ? ' — ' + esc(o.delivery.complement) : ''}, ${esc(o.delivery.neighborhood)}${o.delivery.reference ? `<br>📍 Ref.: ${esc(o.delivery.reference)}` : ''}`
+      : '🏠 Retirada no balcão'}<br>
+    💳 Pagamento: ${PAG[o.payment.method]}${o.payment.changeFor ? ` — troco para ${fmt(o.payment.changeFor)} (troco de ${fmt(o.payment.changeFor - o.totals.total)})` : ''}</p>
+    <div>${o.items.map(i => `<div style="display:flex;justify-content:space-between;padding:.45rem 0;border-bottom:1px dashed var(--borda)">
+      <span>${i.qty}× <strong>${esc(i.name)}</strong><br><small style="color:var(--cinza)">${esc([i.size, i.crust, ...i.extras.map(e => '+ ' + e.name), i.obs && 'Obs.: ' + i.obs].filter(Boolean).join(' · '))}</small></span>
+      <strong>${fmt(i.lineTotal)}</strong></div>`).join('')}</div>
+    <div class="totais">
+      <div class="linha-t"><span>Subtotal</span><span>${fmt(o.totals.subtotal)}</span></div>
+      <div class="linha-t"><span>Entrega</span><span>${o.totals.deliveryFee ? fmt(o.totals.deliveryFee) : 'Grátis'}</span></div>
+      ${o.totals.discount ? `<div class="linha-t" style="color:var(--verde)"><span>Desconto ${esc(o.coupon?.code || '')}</span><span>− ${fmt(o.totals.discount)}</span></div>` : ''}
+      <div class="linha-t total"><span>Total</span><span>${fmt(o.totals.total)}</span></div>
+    </div>
+    <p style="margin:0;color:var(--cinza);font-size:.88rem">Histórico: ${o.history.map(h => `${STATUS_LABEL[h.status]} às ${hora(h.at)}`).join(' → ')}</p>`;
+  $('#mp-acoes').innerHTML = `
+    ${PROXIMO[o.status] ? `<button class="btn btn-verde" id="mp-avancar" style="flex:1">${PROXIMO[o.status][1]}</button>` : ''}
+    <button class="btn btn-claro" id="mp-imprimir">🖨️ Imprimir</button>`;
+  const av = $('#mp-avancar'); if (av) av.onclick = () => mudarStatus(id);
+  $('#mp-imprimir').onclick = () => imprimir(id);
+  $('#modal-fundo').classList.add('aberta'); $('#modal-pedido').classList.add('aberta');
+}
+const fecharModal = () => { $('#modal-fundo').classList.remove('aberta'); $('#modal-pedido').classList.remove('aberta'); };
+$('#mp-fechar').onclick = fecharModal; $('#modal-fundo').onclick = fecharModal;
+
+function imprimir(id) {
+  const o = pedidos.find(x => x.id === id);
+  $('#comprovante').innerHTML = `
+    <div style="font-family:monospace;max-width:340px;margin:0 auto;padding:1rem">
+      <h2 style="text-align:center;margin:.2rem 0">🍕 SuCasa Pizzaria</h2>
+      <p style="text-align:center;margin:.2rem 0">Av. dos Trabalhadores, 2415 — Mogi Guaçu/SP<br>Pedido ${o.code} · ${new Date(o.createdAt).toLocaleString('pt-BR')}</p>
+      <hr>
+      <p>Cliente: ${esc(o.customer.name)}<br>Tel: ${esc(o.customer.phone)}<br>
+      ${o.delivery.type === 'delivery' ? `Entrega: ${esc(o.delivery.street)}, ${esc(o.delivery.number)} — ${esc(o.delivery.neighborhood)}` : 'RETIRADA NO BALCÃO'}<br>
+      Pagamento: ${PAG[o.payment.method]}${o.payment.changeFor ? ` (troco p/ ${fmt(o.payment.changeFor)})` : ''}</p>
+      <hr>
+      ${o.items.map(i => `<p style="margin:.3rem 0">${i.qty}× ${esc(i.name)} — ${fmt(i.lineTotal)}<br><small>${esc([i.size, i.crust, ...i.extras.map(e => '+ ' + e.name), i.obs && 'Obs.: ' + i.obs].filter(Boolean).join(' · '))}</small></p>`).join('')}
+      <hr>
+      <p>Subtotal: ${fmt(o.totals.subtotal)}<br>Entrega: ${fmt(o.totals.deliveryFee)}<br>
+      ${o.totals.discount ? `Desconto: − ${fmt(o.totals.discount)}<br>` : ''}
+      <strong>TOTAL: ${fmt(o.totals.total)}</strong></p>
+      <p style="text-align:center">Demonstração Kevin S Tech — valores ilustrativos</p>
+    </div>`;
+  $('#comprovante').hidden = false;
+  window.print();
+  setTimeout(() => $('#comprovante').hidden = true, 500);
+}
+
+// ----- Produtos -----
+async function carregarProdutos() {
+  const { products } = await api('/api/admin/products');
+  $('#tabela-produtos').innerHTML = `<tr><th>Produto</th><th>Categoria</th><th>Preço ilustrativo (R$)</th><th>No cardápio</th></tr>` +
+    products.map(p => `<tr>
+      <td>${p.emoji} <strong>${esc(p.name)}</strong></td><td>${esc(p.category)}</td>
+      <td><input type="number" step="0.01" min="0.01" value="${p.price.toFixed(2)}" data-preco="${p.id}" style="width:110px;padding:.4rem"></td>
+      <td><button class="btn btn-pequeno ${p.active ? 'btn-verde' : 'btn-claro'}" data-toggle="${p.id}">${p.active ? '✅ Ativo' : '⛔ Inativo'}</button></td>
+    </tr>`).join('');
+  document.querySelectorAll('[data-toggle]').forEach(b => b.onclick = async () => {
+    const p = products.find(x => x.id === b.dataset.toggle);
+    await api('/api/admin/products/' + p.id, { method: 'PATCH', body: JSON.stringify({ active: !p.active }) });
+    carregarProdutos();
+  });
+  document.querySelectorAll('[data-preco]').forEach(inp => inp.onchange = async () => {
+    await api('/api/admin/products/' + inp.dataset.preco, { method: 'PATCH', body: JSON.stringify({ price: +inp.value }) });
+    inp.style.borderColor = 'var(--verde)';
+  });
+}
+
+// ----- Cupons -----
+async function carregarCupons() {
+  const { coupons } = await api('/api/admin/coupons');
+  $('#tabela-cupons').innerHTML = `<tr><th>Código</th><th>Benefício</th><th>Mínimo</th><th>Status</th><th></th></tr>` +
+    coupons.map(c => `<tr><td><strong>${esc(c.code)}</strong></td>
+      <td>${esc(c.label)} (${c.type === 'percent' ? c.value + '%' : 'entrega grátis'})</td>
+      <td>${fmt(c.minOrder)}</td>
+      <td><button class="btn btn-pequeno ${c.active ? 'btn-verde' : 'btn-claro'}" data-cupom-toggle="${esc(c.code)}">${c.active ? '✅ Ativo' : '⛔ Inativo'}</button></td>
+      <td><button class="btn btn-claro btn-pequeno" data-cupom-del="${esc(c.code)}" style="color:var(--vermelho)">Excluir</button></td></tr>`).join('');
+  document.querySelectorAll('[data-cupom-toggle]').forEach(b => b.onclick = async () => {
+    const c = coupons.find(x => x.code === b.dataset.cupomToggle);
+    await api('/api/admin/coupons/' + c.code, { method: 'PATCH', body: JSON.stringify({ active: !c.active }) });
+    carregarCupons();
+  });
+  document.querySelectorAll('[data-cupom-del]').forEach(b => b.onclick = async () => {
+    if (confirm('Excluir o cupom ' + b.dataset.cupomDel + '?')) {
+      await api('/api/admin/coupons/' + b.dataset.cupomDel, { method: 'DELETE' });
+      carregarCupons();
+    }
+  });
+}
+$('#form-cupom').onsubmit = async e => {
+  e.preventDefault();
+  const erro = $('#cp-erro'); erro.classList.remove('visivel');
+  try {
+    await api('/api/admin/coupons', { method: 'POST', body: JSON.stringify({
+      code: $('#cp-codigo').value, type: $('#cp-tipo').value, value: +$('#cp-valor').value,
+      minOrder: +$('#cp-minimo').value, label: $('#cp-label').value || $('#cp-codigo').value }) });
+    e.target.reset(); carregarCupons();
+  } catch (err) { erro.textContent = err.message; erro.classList.add('visivel'); }
+};
+
+// ----- Abas e filtros -----
+document.querySelectorAll('[data-aba]').forEach(b => b.onclick = () => {
+  document.querySelectorAll('[data-aba]').forEach(x => x.classList.toggle('ativa', x === b));
+  ['pedidos', 'produtos', 'cupons'].forEach(a => $('#aba-' + a).hidden = a !== b.dataset.aba);
+});
+document.querySelectorAll('#filtro-status .chip').forEach(b => b.onclick = () => {
+  filtro = b.dataset.f;
+  document.querySelectorAll('#filtro-status .chip').forEach(x => x.classList.toggle('ativa', x === b));
+  carregarPedidos();
+});
+
+if (token) entrar().catch(() => sair());
+
+</script>
+</body>
+</html>

@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pizza Hut — Shopping Boulevard Mogi Guaçu | Demonstração Kevin S Tech</title>
+<meta name="description" content="Conceito de site para a unidade Pizza Hut do Shopping Boulevard, em Mogi Guaçu/SP. Demonstração criada pela Kevin S Tech.">
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48Y2lyY2xlIGN4PSI1MCIgY3k9IjUwIiByPSI0OCIgZmlsbD0iI2M4MTAyZSIvPjxjaXJjbGUgY3g9IjUwIiBjeT0iNTAiIHI9IjM4IiBmaWxsPSIjZmZiODFjIi8+PGNpcmNsZSBjeD0iMzYiIGN5PSIzOCIgcj0iOSIgZmlsbD0iI2EzMTYyMSIvPjxjaXJjbGUgY3g9IjY0IiBjeT0iNDIiIHI9IjkiIGZpbGw9IiNhMzE2MjEiLz48Y2lyY2xlIGN4PSI1MCIgY3k9IjY0IiByPSI5IiBmaWxsPSIjYTMxNjIxIi8+PC9zdmc+Cg==" type="image/svg+xml">
+<style>
+:root{
+  --vermelho:#c8102e; --vermelho-escuro:#8f0a20; --preto:#14100e; --carvao:#1e1917;
+  --creme:#fff6ea; --areia:#f3e3cb; --amarelo:#ffb81c; --texto:#2b211c; --suave:#7a6a60;
+  --raio:20px; --sombra:0 18px 40px rgba(20,10,5,.16);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;color:var(--texto);background:var(--creme);line-height:1.6}
+img{max-width:100%;display:block}
+a{text-decoration:none;color:inherit}
+h1,h2,h3{line-height:1.12;letter-spacing:-.02em}
+
+/* botões */
+.btn{display:inline-flex;align-items:center;gap:.5rem;font-weight:700;border-radius:999px;padding:.65rem 1.3rem;transition:.2s;border:2px solid transparent;white-space:nowrap}
+.btn:hover{transform:translateY(-2px)}
+.btn-vermelho{background:var(--vermelho);color:#fff;box-shadow:0 10px 24px rgba(200,16,46,.35)}
+.btn-vermelho:hover{background:var(--vermelho-escuro)}
+.btn-contorno{border-color:#e5d5c0;color:var(--texto);background:#fff}
+.btn-claro{background:#fff;color:var(--preto)}
+.btn-branco{background:#fff;color:var(--vermelho)}
+.btn-contorno-claro{border-color:rgba(255,255,255,.7);color:#fff}
+.btn-grande{padding:.95rem 1.9rem;font-size:1.05rem}
+.centro{display:flex;width:fit-content;margin:2.5rem auto 0}
+
+/* topo */
+.topo{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:2rem;padding:.8rem clamp(1rem,4vw,3rem);background:rgba(255,246,234,.92);backdrop-filter:blur(10px);border-bottom:1px solid #ecdcc4}
+.marca{display:flex;align-items:center;gap:.7rem}
+.marca-icone{font-size:2rem;background:var(--vermelho);width:52px;height:52px;display:grid;place-items:center;border-radius:16px;box-shadow:0 8px 20px rgba(200,16,46,.35)}
+.marca-texto{font-size:1.35rem;font-weight:800;line-height:1.05;display:flex;flex-direction:column;white-space:nowrap}
+.marca-texto strong{color:var(--vermelho)}
+.marca-texto small{font-size:.68rem;font-weight:600;color:var(--suave);letter-spacing:.04em;text-transform:uppercase}
+.menu{display:flex;gap:1.8rem;margin-left:auto;font-weight:600}
+.menu a:hover{color:var(--vermelho)}
+.topo-acoes{display:flex;gap:.7rem;align-items:center}
+.hamburguer{display:none;background:none;border:none;font-size:1.6rem;cursor:pointer}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:2rem;padding:clamp(2.5rem,6vw,5rem) clamp(1rem,5vw,4.5rem);background:radial-gradient(900px 500px at 85% 20%,#3a1512 0%,transparent 60%),linear-gradient(135deg,#1a1210 0%,#2b0f0d 55%,#4a0d16 100%);color:#fff;overflow:hidden}
+.selo{display:inline-block;background:rgba(255,184,28,.16);color:var(--amarelo);border:1px solid rgba(255,184,28,.45);padding:.35rem .9rem;border-radius:999px;font-weight:700;font-size:.85rem;margin-bottom:1.2rem}
+.hero h1{font-size:clamp(2.4rem,5.5vw,4.2rem);font-weight:900}
+.hero h1 span{color:var(--amarelo)}
+.hero-sub{margin:1.2rem 0 2rem;font-size:1.12rem;color:#f0ddd2;max-width:34rem}
+.hero-botoes{display:flex;gap:1rem;flex-wrap:wrap}
+.hero-destaques{display:flex;gap:1.6rem;flex-wrap:wrap;list-style:none;margin-top:2.2rem;font-weight:600;color:#f6e7d8}
+.hero-arte{position:relative;display:grid;place-items:center}
+.pizza-girando{width:min(480px,88%);filter:drop-shadow(0 30px 50px rgba(0,0,0,.55));animation:girar 60s linear infinite}
+@keyframes girar{to{transform:rotate(360deg)}}
+.hero-badge{position:absolute;background:#fff;color:var(--preto);border-radius:16px;padding:.6rem 1rem;font-size:.85rem;line-height:1.25;box-shadow:var(--sombra);text-align:center}
+.hero-badge strong{color:var(--vermelho);font-size:1rem}
+.badge-1{top:6%;left:2%}
+.badge-2{bottom:8%;right:2%}
+
+/* seções */
+.secao{padding:clamp(3rem,7vw,5.5rem) clamp(1rem,5vw,4.5rem);max-width:1280px;margin:0 auto}
+.secao-selo{color:var(--vermelho);font-weight:800;text-transform:uppercase;letter-spacing:.14em;font-size:.8rem}
+.secao h2{font-size:clamp(1.9rem,4vw,2.8rem);font-weight:900;margin:.4rem 0 .8rem}
+.secao-sub{color:var(--suave);max-width:42rem;margin-bottom:2rem}
+.secao-escura{background:var(--preto);color:#fff;max-width:none}
+.secao-escura .secao-sub,.secao-escura p{color:#e8d8cb}
+
+/* abas + cards */
+.abas{display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:2rem}
+.aba{border:2px solid #e8d6bd;background:#fff;padding:.55rem 1.2rem;border-radius:999px;font-weight:700;cursor:pointer;font-size:.95rem;transition:.2s}
+.aba:hover{border-color:var(--vermelho);color:var(--vermelho)}
+.aba.ativa{background:var(--vermelho);border-color:var(--vermelho);color:#fff}
+.grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:1.4rem}
+.card{background:#fff;border-radius:var(--raio);padding:1.4rem;box-shadow:0 8px 24px rgba(20,10,5,.07);transition:.25s;position:relative}
+.card:hover{transform:translateY(-6px);box-shadow:var(--sombra)}
+.card.oculto{display:none}
+.card-arte{height:130px;border-radius:14px;display:grid;place-items:center;font-size:3.6rem;margin-bottom:1.1rem}
+.arte-pepperoni{background:linear-gradient(135deg,#ffe1c9,#ffc4a3)}
+.arte-marguerita{background:linear-gradient(135deg,#e6f4d7,#cdeabd)}
+.arte-frango{background:linear-gradient(135deg,#fff0d6,#ffe0ae)}
+.arte-suprema{background:linear-gradient(135deg,#ffe3e3,#ffc9c9)}
+.arte-bread{background:linear-gradient(135deg,#f7e8d0,#eed9b8)}
+.arte-entrada{background:linear-gradient(135deg,#fff3cf,#ffe59e)}
+.arte-brigadeiro{background:linear-gradient(135deg,#e8d5c4,#d3b294)}
+.arte-sobremesa{background:linear-gradient(135deg,#ffe6f0,#ffd0e2)}
+.card h3{font-size:1.2rem;margin-bottom:.4rem}
+.card p{color:var(--suave);font-size:.95rem}
+.tag{position:absolute;top:1rem;right:1rem;background:var(--preto);color:var(--amarelo);font-size:.7rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em;padding:.25rem .6rem;border-radius:999px}
+
+/* unidade */
+.unidade-grade{display:grid;grid-template-columns:1fr 1fr;gap:3rem;margin-top:1.5rem;align-items:start}
+.unidade-texto p{margin-bottom:1rem;font-size:1.05rem}
+.lista-check{list-style:none;margin-top:1.2rem;display:grid;gap:.7rem;font-weight:600}
+.lista-check li::before{content:"✓ ";color:var(--amarelo);font-weight:900}
+.unidade-cards{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem}
+.mini-card{background:var(--carvao);border:1px solid #372b26;border-radius:var(--raio);padding:1.3rem}
+.mini-card span{font-size:1.8rem}
+.mini-card h3{margin:.5rem 0 .3rem;font-size:1.05rem}
+.mini-card p{font-size:.92rem;color:#cdb9a9}
+
+/* localização */
+.local-grade{display:grid;grid-template-columns:.85fr 1.15fr;gap:2.5rem;align-items:stretch;margin-top:1.5rem}
+.local-info{background:#fff;border-radius:var(--raio);padding:2rem;box-shadow:0 8px 24px rgba(20,10,5,.07)}
+.local-info h3{font-size:1.5rem;margin-bottom:.6rem}
+.local-info p{font-size:1.08rem}
+.local-nota{color:var(--suave);margin:.8rem 0 1.6rem;font-size:.98rem}
+.local-mapa{position:relative;border-radius:var(--raio);overflow:hidden;background:linear-gradient(160deg,#e9f0dc,#dfe9cf 55%,#f3e9d2);min-height:320px;box-shadow:0 8px 24px rgba(20,10,5,.07)}
+.mapa-rua{position:absolute;background:#fff;box-shadow:0 0 0 2px #e3d9c6}
+.rua-1{left:-5%;right:-5%;top:46%;height:34px;transform:rotate(-7deg)}
+.rua-2{top:-5%;bottom:-5%;left:62%;width:28px;transform:rotate(9deg)}
+.rua-3{left:-5%;right:30%;bottom:14%;height:20px;transform:rotate(4deg)}
+.mapa-pino{position:absolute;top:34%;left:56%;transform:translate(-50%,-100%);background:var(--vermelho);color:#fff;font-size:1.5rem;padding:.55rem .9rem;border-radius:16px;display:flex;align-items:center;gap:.5rem;box-shadow:0 14px 30px rgba(200,16,46,.4);animation:flutuar 2.6s ease-in-out infinite}
+.mapa-pino span{font-size:.85rem;font-weight:800;white-space:nowrap}
+.mapa-pino::after{content:"";position:absolute;left:50%;bottom:-9px;transform:translateX(-50%);border:10px solid transparent;border-top-color:var(--vermelho);border-bottom:none}
+@keyframes flutuar{0%,100%{transform:translate(-50%,-100%)}50%{transform:translate(-50%,calc(-100% - 8px))}}
+.mapa-rotulo{position:absolute;font-weight:700;color:#8a7a63;font-size:.85rem;background:rgba(255,255,255,.75);padding:.15rem .6rem;border-radius:999px}
+.rotulo-1{top:56%;left:8%;transform:rotate(-7deg)}
+.rotulo-2{bottom:6%;right:6%}
+
+/* contato */
+.secao-contato{max-width:none;text-align:center;background:linear-gradient(135deg,var(--vermelho) 0%,var(--vermelho-escuro) 100%);color:#fff}
+.secao-contato h2{color:#fff}
+.secao-contato p{color:#ffd9de;margin-bottom:2rem;font-size:1.1rem}
+.contato-botoes{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+
+/* rodapé */
+.rodape{background:var(--preto);color:#cdb9a9;text-align:center;padding:2.5rem 1.5rem}
+.rodape-marca{color:#fff;font-weight:700;margin-bottom:.7rem}
+.rodape-aviso{max-width:46rem;margin:0 auto;font-size:.88rem}
+.rodape-aviso strong{color:var(--amarelo)}
+
+.flutuante{position:fixed;right:1.1rem;bottom:1.1rem;z-index:60;background:var(--vermelho);color:#fff;font-weight:800;padding:.85rem 1.4rem;border-radius:999px;box-shadow:0 14px 30px rgba(200,16,46,.45);display:none}
+
+/* responsivo */
+@media(max-width:900px){
+  .hero{grid-template-columns:1fr;text-align:center}
+  .hero-sub{margin-inline:auto}
+  .hero-botoes,.hero-destaques{justify-content:center}
+  .pizza-girando{width:min(340px,80%)}
+  .unidade-grade,.local-grade{grid-template-columns:1fr}
+  .menu{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;background:#fff;padding:1.2rem 1.5rem;gap:1rem;border-bottom:1px solid #ecdcc4;box-shadow:var(--sombra)}
+  .menu.aberto{display:flex}
+  .hamburguer{display:block}
+  .topo{gap:1rem}
+  .topo-acoes{margin-left:auto}
+  .topo-acoes .btn-contorno{display:none}
+  .flutuante{display:block}
+}
+@media(max-width:520px){
+  .unidade-cards{grid-template-columns:1fr}
+  .topo-acoes .btn-vermelho{display:none}
+  .hero-badge{display:none}
+}
+
+</style>
+</head>
+<body>
+
+<header class="topo" id="topo">
+  <a class="marca" href="#inicio" aria-label="Início">
+    <span class="marca-icone" aria-hidden="true">🍕</span>
+    <span class="marca-texto"><span class="marca-nome">Pizza <strong>Hut</strong></span><small>Shopping Boulevard · Mogi Guaçu</small></span>
+  </a>
+  <nav class="menu" id="menu">
+    <a href="#cardapio">Cardápio</a>
+    <a href="#unidade">A unidade</a>
+    <a href="#localizacao">Localização</a>
+    <a href="#contato">Contato</a>
+  </nav>
+  <div class="topo-acoes">
+    <a class="btn btn-contorno" href="tel:+5540046446">4004-6446</a>
+    <a class="btn btn-vermelho" href="https://www.pizzahut.com.br" target="_blank" rel="noopener">Pedir agora</a>
+    <button class="hamburguer" id="hamburguer" aria-label="Abrir menu" aria-expanded="false">☰</button>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero" id="inicio">
+    <div class="hero-texto">
+      <p class="selo">📍 Shopping Boulevard · Mogi Guaçu/SP</p>
+      <h1>A pizza que você ama,<br><span>perto de você.</span></h1>
+      <p class="hero-sub">Massa Pan macia por dentro e crocante por fora, borda recheada e aquele queijo derretendo. Passe na unidade do Boulevard ou peça pelo delivery oficial.</p>
+      <div class="hero-botoes">
+        <a class="btn btn-vermelho btn-grande" href="https://www.pizzahut.com.br" target="_blank" rel="noopener">🍕 Pedir no site oficial</a>
+        <a class="btn btn-claro btn-grande" href="#cardapio">Ver o cardápio</a>
+      </div>
+      <ul class="hero-destaques">
+        <li>🔥 Massa Pan original</li>
+        <li>🧀 Borda recheada</li>
+        <li>🛵 Delivery e retirada</li>
+      </ul>
+    </div>
+    <div class="hero-arte" aria-hidden="true">
+      <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MDAgNjAwIj4KICA8ZGVmcz4KICAgIDxyYWRpYWxHcmFkaWVudCBpZD0icXVlaWpvIiBjeD0iNDIlIiBjeT0iMzglIiByPSI3NSUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjZmZkOTY4Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iNTUlIiBzdG9wLWNvbG9yPSIjZmZiODFjIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iI2YwOGMwMCIvPgogICAgPC9yYWRpYWxHcmFkaWVudD4KICAgIDxyYWRpYWxHcmFkaWVudCBpZD0iYm9yZGEiIGN4PSI0NSUiIGN5PSI0MCUiIHI9Ijc1JSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiNmMmIyNWMiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSI4MCUiIHN0b3AtY29sb3I9IiNkOTgyMmIiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjYjQ1ZjE2Ii8+CiAgICA8L3JhZGlhbEdyYWRpZW50PgogIDwvZGVmcz4KICA8Y2lyY2xlIGN4PSIzMDAiIGN5PSIzMDAiIHI9IjI4OCIgZmlsbD0idXJsKCNib3JkYSkiLz4KICA8Y2lyY2xlIGN4PSIzMDAiIGN5PSIzMDAiIHI9IjI4OCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjOGE0YTBlIiBzdHJva2Utd2lkdGg9IjQiIG9wYWNpdHk9Ii4zNSIvPgogIDxjaXJjbGUgY3g9IjMwMCIgY3k9IjMwMCIgcj0iMjM4IiBmaWxsPSIjYzgxMDJlIi8+CiAgPGNpcmNsZSBjeD0iMzAwIiBjeT0iMzAwIiByPSIyMjYiIGZpbGw9InVybCgjcXVlaWpvKSIvPgogIDwhLS0gbWFuY2hhcyBkZSBxdWVpam8gZG91cmFkbyAtLT4KICA8ZyBmaWxsPSIjZTA3YjAwIiBvcGFjaXR5PSIuNDUiPgogICAgPGVsbGlwc2UgY3g9IjIwMCIgY3k9IjIyMCIgcng9IjQ2IiByeT0iMjgiLz4KICAgIDxlbGxpcHNlIGN4PSI0MTAiIGN5PSIzMDAiIHJ4PSI1MiIgcnk9IjMwIi8+CiAgICA8ZWxsaXBzZSBjeD0iMzAwIiBjeT0iNDQwIiByeD0iNDgiIHJ5PSIyNiIvPgogICAgPGVsbGlwc2UgY3g9IjM1MCIgY3k9IjE2MCIgcng9IjQwIiByeT0iMjQiLz4KICAgIDxlbGxpcHNlIGN4PSIxNzAiIGN5PSIzODAiIHJ4PSIzOCIgcnk9IjI0Ii8+CiAgPC9nPgogIDwhLS0gcGVwcGVyb25pIC0tPgogIDxkZWZzPgogICAgPGcgaWQ9InBlcCI+CiAgICAgIDxjaXJjbGUgcj0iNDIiIGZpbGw9IiNhMzE2MjEiLz4KICAgICAgPGNpcmNsZSByPSI0MiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjN2QwZjE5IiBzdHJva2Utd2lkdGg9IjUiLz4KICAgICAgPGNpcmNsZSBjeD0iLTEzIiBjeT0iLTEwIiByPSI2IiBmaWxsPSIjZDk0ZjVjIi8+CiAgICAgIDxjaXJjbGUgY3g9IjE0IiBjeT0iNCIgcj0iNSIgZmlsbD0iI2Q5NGY1YyIvPgogICAgICA8Y2lyY2xlIGN4PSItNCIgY3k9IjE2IiByPSI1IiBmaWxsPSIjZDk0ZjVjIi8+CiAgICAgIDxjaXJjbGUgY3g9IjEwIiBjeT0iLTE4IiByPSI0IiBmaWxsPSIjZThhMGE2Ii8+CiAgICA8L2c+CiAgPC9kZWZzPgogIDxnPgogICAgPHVzZSBocmVmPSIjcGVwIiB4PSIyMDUiIHk9IjE4NSIvPgogICAgPHVzZSBocmVmPSIjcGVwIiB4PSI0MDAiIHk9IjE3NSIvPgogICAgPHVzZSBocmVmPSIjcGVwIiB4PSIzMDAiIHk9IjMwMCIvPgogICAgPHVzZSBocmVmPSIjcGVwIiB4PSIxODAiIHk9IjM2MCIvPgogICAgPHVzZSBocmVmPSIjcGVwIiB4PSI0MjUiIHk9IjM3NSIvPgogICAgPHVzZSBocmVmPSIjcGVwIiB4PSIyOTUiIHk9IjQ2NSIvPgogIDwvZz4KICA8IS0tIG1hbmplcmljw6NvIC0tPgogIDxnIGZpbGw9IiMyZTdkMzIiPgogICAgPGVsbGlwc2UgY3g9IjMwMCIgY3k9IjE4MCIgcng9IjIwIiByeT0iMTEiIHRyYW5zZm9ybT0icm90YXRlKC0zMCAzMDAgMTgwKSIvPgogICAgPGVsbGlwc2UgY3g9IjQ1NSIgY3k9IjI4MCIgcng9IjIwIiByeT0iMTEiIHRyYW5zZm9ybT0icm90YXRlKDI1IDQ1NSAyODApIi8+CiAgICA8ZWxsaXBzZSBjeD0iMTQwIiBjeT0iMjgwIiByeD0iMjAiIHJ5PSIxMSIgdHJhbnNmb3JtPSJyb3RhdGUoLTE1IDE0MCAyODApIi8+CiAgICA8ZWxsaXBzZSBjeD0iMjE1IiBjeT0iNDcwIiByeD0iMjAiIHJ5PSIxMSIgdHJhbnNmb3JtPSJyb3RhdGUoNDAgMjE1IDQ3MCkiLz4KICAgIDxlbGxpcHNlIGN4PSIzOTUiIGN5PSI0NzAiIHJ4PSIyMCIgcnk9IjExIiB0cmFuc2Zvcm09InJvdGF0ZSgtMzUgMzk1IDQ3MCkiLz4KICAgIDxlbGxpcHNlIGN4PSIyNDUiIGN5PSIzMDAiIHJ4PSIxNyIgcnk9IjkiIHRyYW5zZm9ybT0icm90YXRlKDU1IDI0NSAzMDApIi8+CiAgICA8ZWxsaXBzZSBjeD0iMzY1IiBjeT0iMzAwIiByeD0iMTciIHJ5PSI5IiB0cmFuc2Zvcm09InJvdGF0ZSgtNTAgMzY1IDMwMCkiLz4KICA8L2c+CiAgPCEtLSBmYXRpYXMgLS0+CiAgPGcgc3Ryb2tlPSIjZDk4MjJiIiBzdHJva2Utd2lkdGg9IjUiIG9wYWNpdHk9Ii41NSI+CiAgICA8bGluZSB4MT0iMzAwIiB5MT0iNzYiIHgyPSIzMDAiIHkyPSI1MjQiLz4KICAgIDxsaW5lIHgxPSI3NiIgeTE9IjMwMCIgeDI9IjUyNCIgeTI9IjMwMCIvPgogICAgPGxpbmUgeDE9IjE0MiIgeTE9IjE0MiIgeDI9IjQ1OCIgeTI9IjQ1OCIvPgogICAgPGxpbmUgeDE9IjQ1OCIgeTE9IjE0MiIgeDI9IjE0MiIgeTI9IjQ1OCIvPgogIDwvZz4KICA8IS0tIGJyaWxobyAtLT4KICA8ZWxsaXBzZSBjeD0iMjE1IiBjeT0iMTY1IiByeD0iMTIwIiByeT0iNjAiIGZpbGw9IiNmZmZmZmYiIG9wYWNpdHk9Ii4xNCIgdHJhbnNmb3JtPSJyb3RhdGUoLTI4IDIxNSAxNjUpIi8+Cjwvc3ZnPgo=" alt="" class="pizza-girando">
+      <div class="hero-badge badge-1">Borda<br><strong>recheada</strong></div>
+      <div class="hero-badge badge-2">Massa<br><strong>Pan</strong></div>
+    </div>
+  </section>
+
+  <!-- CARDÁPIO -->
+  <section class="secao" id="cardapio">
+    <p class="secao-selo">Cardápio</p>
+    <h2>Os favoritos da casa</h2>
+    <p class="secao-sub">Uma amostra do que você encontra na unidade. Sabores, tamanhos e valores atualizados ficam no cardápio oficial.</p>
+
+    <div class="abas" role="tablist">
+      <button class="aba ativa" data-filtro="tudo">Tudo</button>
+      <button class="aba" data-filtro="pizzas">🍕 Pizzas</button>
+      <button class="aba" data-filtro="entradas">🥖 Entradas</button>
+      <button class="aba" data-filtro="sobremesas">🍫 Sobremesas</button>
+    </div>
+
+    <div class="grade" id="grade">
+      <article class="card" data-categoria="pizzas">
+        <div class="card-arte arte-pepperoni">🍕</div>
+        <h3>Pepperoni</h3>
+        <p>Molho de tomate, mussarela e pepperoni fatiado, na massa Pan ou fina.</p>
+        <span class="tag">Clássica</span>
+      </article>
+      <article class="card" data-categoria="pizzas">
+        <div class="card-arte arte-marguerita">🌿</div>
+        <h3>Marguerita</h3>
+        <p>Molho de tomate, mussarela, tomate fresco e manjericão.</p>
+        <span class="tag">Leve</span>
+      </article>
+      <article class="card" data-categoria="pizzas">
+        <div class="card-arte arte-frango">🍗</div>
+        <h3>Frango &amp; Requeijão</h3>
+        <p>Frango desfiado temperado com requeijão cremoso sobre mussarela.</p>
+        <span class="tag">Favorita</span>
+      </article>
+      <article class="card" data-categoria="pizzas">
+        <div class="card-arte arte-suprema">🫑</div>
+        <h3>Suprema</h3>
+        <p>Pepperoni, carne, pimentão, cebola, champignon e mussarela.</p>
+        <span class="tag">Completa</span>
+      </article>
+      <article class="card" data-categoria="entradas">
+        <div class="card-arte arte-bread">🥖</div>
+        <h3>Breadsticks</h3>
+        <p>Palitos de massa Pan assados com mussarela, perfeitos para compartilhar.</p>
+        <span class="tag">Para dividir</span>
+      </article>
+      <article class="card" data-categoria="entradas">
+        <div class="card-arte arte-entrada">🧀</div>
+        <h3>Entradas da casa</h3>
+        <p>Opções quentinhas para abrir o apetite enquanto a pizza sai do forno.</p>
+        <span class="tag">Novidade</span>
+      </article>
+      <article class="card" data-categoria="sobremesas">
+        <div class="card-arte arte-brigadeiro">🍫</div>
+        <h3>Pizza de brigadeiro</h3>
+        <p>Massa doce com brigadeiro cremoso, do recheio da borda até o topo.</p>
+        <span class="tag">Doce</span>
+      </article>
+      <article class="card" data-categoria="sobremesas">
+        <div class="card-arte arte-sobremesa">🍦</div>
+        <h3>Sobremesas</h3>
+        <p>O fechamento perfeito para a noite de pizza com a família.</p>
+        <span class="tag">Para fechar</span>
+      </article>
+    </div>
+
+    <a class="btn btn-vermelho btn-grande centro" href="https://www.pizzahut.com.br" target="_blank" rel="noopener">Ver cardápio completo e preços no site oficial</a>
+  </section>
+
+  <!-- UNIDADE -->
+  <section class="secao secao-escura" id="unidade">
+    <p class="secao-selo">A unidade</p>
+    <h2>Pizza Hut no Shopping Boulevard</h2>
+    <div class="unidade-grade">
+      <div class="unidade-texto">
+        <p>No coração de Mogi Guaçu, a unidade do Shopping Boulevard é o ponto de encontro para quem quer uma pizza de verdade: para almoçar com a família, matar a fome depois do cinema ou pedir em casa no fim do dia.</p>
+        <p>Peça no balcão, retire no local ou receba pelo delivery oficial — você escolhe o jeito mais fácil.</p>
+        <ul class="lista-check">
+          <li>Atendimento no balcão da praça de alimentação</li>
+          <li>Retirada no local e delivery pelo canal oficial</li>
+          <li>Combos para família e para dividir com os amigos</li>
+        </ul>
+      </div>
+      <div class="unidade-cards">
+        <div class="mini-card"><span>🕐</span><h3>Horários</h3><p>Consulte os horários de funcionamento da unidade no site oficial ou pelo telefone.</p></div>
+        <div class="mini-card"><span>🛵</span><h3>Delivery</h3><p>Peça pelo site ou app oficial e receba em casa.</p></div>
+        <div class="mini-card"><span>👨‍👩‍👧‍👦</span><h3>Para a família</h3><p>Combos e tamanhos para todo mundo sair feliz.</p></div>
+        <div class="mini-card"><span>🧀</span><h3>Borda recheada</h3><p>O toque que virou marca registrada da casa.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LOCALIZAÇÃO -->
+  <section class="secao" id="localizacao">
+    <p class="secao-selo">Localização</p>
+    <h2>Como chegar</h2>
+    <div class="local-grade">
+      <div class="local-info">
+        <h3>Shopping Boulevard</h3>
+        <p>Av. Mogi Mirim, 210<br>Mogi Guaçu/SP</p>
+        <p class="local-nota">Na praça de alimentação do shopping, com estacionamento no local.</p>
+        <a class="btn btn-vermelho" href="https://www.google.com/maps/search/?api=1&query=Pizza+Hut+Shopping+Boulevard+Mogi+Gua%C3%A7u" target="_blank" rel="noopener">📍 Abrir no Google Maps</a>
+      </div>
+      <div class="local-mapa" aria-hidden="true">
+        <div class="mapa-rua rua-1"></div>
+        <div class="mapa-rua rua-2"></div>
+        <div class="mapa-rua rua-3"></div>
+        <div class="mapa-pino">🍕<span>Shopping Boulevard</span></div>
+        <span class="mapa-rotulo rotulo-1">Av. Mogi Mirim</span>
+        <span class="mapa-rotulo rotulo-2">Mogi Guaçu/SP</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTATO -->
+  <section class="secao secao-contato" id="contato">
+    <h2>Bateu a fome?</h2>
+    <p>Peça agora pelo canal oficial ou ligue para a central de pedidos.</p>
+    <div class="contato-botoes">
+      <a class="btn btn-branco btn-grande" href="https://www.pizzahut.com.br" target="_blank" rel="noopener">🍕 Pedir no pizzahut.com.br</a>
+      <a class="btn btn-contorno-claro btn-grande" href="tel:+5540046446">📞 4004-6446</a>
+      <a class="btn btn-contorno-claro btn-grande" href="https://www.instagram.com/pizzahutbrasil" target="_blank" rel="noopener">📸 @pizzahutbrasil</a>
+    </div>
+  </section>
+</main>
+
+<footer class="rodape">
+  <p class="rodape-marca">🍕 Pizza Hut — Shopping Boulevard · Av. Mogi Mirim, 210 · Mogi Guaçu/SP</p>
+  <p class="rodape-aviso">Demonstração conceitual criada pela <strong>Kevin S Tech</strong> — não é o site oficial da Pizza Hut. Marcas e nomes pertencem aos seus respectivos donos. Para pedidos e informações oficiais, acesse pizzahut.com.br.</p>
+</footer>
+
+<a class="flutuante" href="https://www.pizzahut.com.br" target="_blank" rel="noopener" aria-label="Pedir pizza no site oficial">🍕 Pedir</a>
+
+<script>
+// Menu mobile
+const hamburguer = document.getElementById('hamburguer');
+const menu = document.getElementById('menu');
+hamburguer.addEventListener('click', () => {
+  const aberto = menu.classList.toggle('aberto');
+  hamburguer.setAttribute('aria-expanded', aberto);
+  hamburguer.textContent = aberto ? '✕' : '☰';
+});
+menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+  menu.classList.remove('aberto');
+  hamburguer.textContent = '☰';
+}));
+
+// Filtro do cardápio
+const abas = document.querySelectorAll('.aba');
+const cards = document.querySelectorAll('.card');
+abas.forEach(aba => aba.addEventListener('click', () => {
+  abas.forEach(a => a.classList.remove('ativa'));
+  aba.classList.add('ativa');
+  const filtro = aba.dataset.filtro;
+  cards.forEach(card => {
+    card.classList.toggle('oculto', filtro !== 'tudo' && card.dataset.categoria !== filtro);
+  });
+}));
+
+</script>
+</body>
+</html>
